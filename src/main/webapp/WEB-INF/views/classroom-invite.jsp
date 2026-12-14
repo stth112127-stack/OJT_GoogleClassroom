@@ -1,0 +1,24 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<!DOCTYPE html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Join your class</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:#202124;background:#fff}header{height:70px;display:flex;align-items:center;gap:16px;padding:0 28px;background:#f8fafd;border-bottom:1px solid #e0e3e7;font-size:22px}header a{color:#3c4043;text-decoration:none}header .avatar{margin-left:auto}.layout{display:flex;min-height:calc(100vh - 70px)}aside{width:250px;flex:none;background:#f8fafd;padding:24px 12px}aside a{display:block;padding:16px 20px;color:#3c4043;text-decoration:none;border-radius:24px}aside a:hover{background:#e8f0fe}main{flex:1;min-width:0;padding:28px 40px}.card{max-width:1000px;margin:0 auto;border:1px solid #dadce0;border-radius:12px;overflow:hidden;text-align:center}.hero{background:#eef2f7;padding:42px 24px}.hero h1{font-size:32px;font-weight:500;color:#5f6368;margin:24px 0 14px}.hero p{line-height:1.6;margin:0}.content{padding:36px 24px 44px}.account-row{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}.account{display:flex;align-items:center;gap:16px;border:1px solid #dadce0;border-radius:16px;padding:20px 26px;max-width:100%;width:460px;text-align:left;overflow-wrap:anywhere}.avatar{background:#1967d2;color:#fff;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;flex:none;font-size:22px}.email{color:#5f6368;margin-top:6px}.note{color:#5f6368;margin:30px 0}.join,.switch{border:0;cursor:pointer;font:500 16px Arial,sans-serif}.join{background:#0b57d0;color:#fff;border-radius:28px;padding:15px 32px}.join:hover{background:#0842a0}.switch{background:none;color:#0b57d0;padding:12px}.error{background:#fce8e6;color:#b3261e;padding:16px;border-radius:8px;margin:20px auto;max-width:620px}.back{display:inline-block;margin:24px 0 0;color:#0b57d0;text-decoration:none}@media(max-width:720px){aside{display:none}main{padding:16px}header{font-size:17px;padding:0 16px}.hero{padding:28px 16px}.content{padding:24px 16px}.account-row{gap:8px}}
+</style></head><body>
+<c:set var="initial" value="${fn:toUpperCase(fn:substring(inviteUser.fullName,0,1))}"/>
+<header><a href="<c:url value='/classroom/dashboard'/>" aria-label="Home">▤ Classroom</a><span>›</span><span>Join your class</span><span class="avatar"><c:out value="${initial}"/></span></header>
+<div class="layout"><aside><a href="<c:url value='/classroom/dashboard'/>">⌂ &nbsp; Home</a><a href="<c:url value='/classroom/dashboard'><c:param name='page' value='calendar'/></c:url>">▦ &nbsp; Calendar</a><a href="<c:url value='/classroom/dashboard'><c:param name='page' value='archived'/></c:url>">▣ &nbsp; Archived classes</a></aside>
+<main><section class="card"><div class="hero">
+<svg width="112" height="96" viewBox="0 0 112 96" aria-hidden="true"><rect width="112" height="96" rx="9" fill="#fbbc04"/><rect x="9" y="9" width="94" height="78" fill="#188038"/><circle cx="56" cy="37" r="10" fill="white"/><circle cx="31" cy="43" r="7" fill="#81c995"/><circle cx="81" cy="43" r="7" fill="#81c995"/><path d="M15 68Q15 49 31 49Q47 49 47 68ZM65 68Q65 49 81 49Q97 49 97 68Z" fill="#81c995"/><path d="M34 68Q34 48 56 48Q78 48 78 68Z" fill="white"/></svg>
+<h1>Classroom</h1><p>Join your classroom and start learning.</p>
+<c:if test="${not empty inviteClassroom}"><p><strong><c:out value="${inviteClassroom.className}"/></strong> <c:out value="${inviteClassroom.section}"/></p></c:if>
+</div><div class="content"><div class="account-row"><div class="account"><span class="avatar"><c:out value="${initial}"/></span><div><strong><c:out value="${inviteUser.fullName}"/></strong><div class="email"><c:out value="${inviteUser.email}"/></div></div></div>
+<form method="post" action="<c:url value='/classroom/invite/switch-account'/>"><input type="hidden" name="classCode" value="<c:out value='${inviteCode}'/>"><button class="switch" type="submit">Switch account</button></form></div>
+<c:if test="${not empty joinError}"><div class="error" role="alert"><c:out value="${joinError}"/></div></c:if>
+<c:choose><c:when test="${not empty inviteError}"><div class="error" role="alert"><c:out value="${inviteError}"/></div></c:when><c:otherwise><p class="note">You are joining the class as a student.</p><form method="post" action="<c:url value='/classroom/invite/join'/>"><input type="hidden" name="classCode" value="<c:out value='${inviteCode}'/>"><button class="join" type="submit">Join class</button></form></c:otherwise></c:choose>
+<a class="back" href="<c:url value='/classroom/dashboard'/>">Back to Home</a></div></section></main></div></body></html>
+
+
+
+
